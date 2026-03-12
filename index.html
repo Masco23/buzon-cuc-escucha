@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buzón CUC Escucha</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #c8102e 0%, #8b0000 50%, #1a1a2e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #c8102e;
+      padding: 30px 40px;
+      text-align: center;
+    }
+
+    .header img {
+      width: 80px;
+      margin-bottom: 12px;
+    }
+
+    .logo-text {
+      color: white;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo-sub {
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-top: 10px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .form-area {
+      padding: 36px 40px;
+    }
+
+    .form-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .form-desc {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    label span.req { color: #c8102e; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #333;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #c8102e;
+      box-shadow: 0 0 0 3px rgba(200,16,46,0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .categoria-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cat-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #555;
+      transition: all 0.2s;
+    }
+
+    .cat-option input[type="radio"] { display: none; }
+    .cat-option:has(input:checked) {
+      border-color: #c8102e;
+      background: #fff5f6;
+      color: #c8102e;
+      font-weight: 600;
+    }
+
+    .cat-icon { font-size: 16px; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #c8102e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover { background: #a00d24; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .success-icon { font-size: 52px; margin-bottom: 14px; }
+    .success-msg h3 { color: #1a1a2e; font-size: 20px; margin-bottom: 8px; }
+    .success-msg p { color: #666; font-size: 14px; line-height: 1.6; }
+
+    .footer {
+      background: #f8f8f8;
+      padding: 14px 40px;
+      text-align: center;
+      font-size: 11px;
+      color: #aaa;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="logo-text">📬 BUZÓN CUC ESCUCHA</div>
+    <div class="logo-sub">Universidad de la Costa · Tu voz importa</div>
+    <div class="badge">Facultad de Ingeniería</div>
+  </div>
+
+  <div class="form-area" id="formArea">
+    <div class="form-title">Deja tu sugerencia</div>
+    <div class="form-desc">Comparte tus ideas para mejorar la experiencia estudiantil en bienestar, servicios, clases, inclusión y más.</div>
+
+    <form id="buzonForm" onsubmit="handleSubmit(event)">
+
+      <div class="field">
+        <label>Nombre completo <span class="req">*</span></label>
+        <input type="text" id="nombre" placeholder="Ej: María García López" required />
+      </div>
+
+      <div class="field">
+        <label>Correo institucional <span class="req">*</span></label>
+        <input type="email" id="correo" placeholder="usuario@cuc.edu.co" required />
+      </div>
+
+      <div class="field">
+        <label>Programa académico <span class="req">*</span></label>
+        <select id="programa" required>
+          <option value="" disabled selected>Selecciona tu programa</option>
+          <optgroup label="Ingeniería">
+            <option>Ingeniería de Sistemas</option>
+            <option>Ingeniería Industrial</option>
+            <option>Ingeniería Civil</option>
+            <option>Ingeniería Eléctrica</option>
+            <option>Ingeniería Mecánica</option>
+            <option>Ingeniería Electrónica</option>
+          </optgroup>
+          <optgroup label="Técnico">
+            <option>Técnico en Desarrollo de Software</option>
+            <option>Técnico en Redes</option>
+          </optgroup>
+          <optgroup label="Otros">
+            <option>Arquitectura</option>
+            <option>Derecho</option>
+            <option>Administración de Empresas</option>
+            <option>Psicología</option>
+            <option>Otro programa</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Categoría de la sugerencia <span class="req">*</span></label>
+        <div class="categoria-grid">
+          <label class="cat-option"><input type="radio" name="categoria" value="bienestar" required><span class="cat-icon">🏃</span> Bienestar</label>
+          <label class="cat-option"><input type="radio" name="categoria" value="servicios"><span class="cat-icon">🛎️</span> Servicios</label>
+          <label class="cat-option"><input type="radio" name="categoria" value="clases"><span class="cat-icon">📚</span> Clases</label>
+          <label class="cat-option"><input type="radio" name="categoria" value="inclusion"><span class="cat-icon">🤝</span> Inclusión</label>
+          <label class="cat-option"><input type="radio" name="categoria" value="infraestructura"><span class="cat-icon">🏛️</span> Infraestructura</label>
+          <label class="cat-option"><input type="radio" name="categoria" value="otro"><span class="cat-icon">💡</span> Otro</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tu sugerencia <span class="req">*</span></label>
+        <textarea id="mensaje" placeholder="Describe tu idea o sugerencia con el mayor detalle posible..." required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">✉️ Enviar sugerencia</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <div class="success-icon">🎉</div>
+      <h3>¡Gracias por tu sugerencia!</h3>
+      <p>Tu mensaje ha sido recibido. La Facultad de Ingeniería revisará todas las propuestas para mejorar la experiencia estudiantil.</p>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 Universidad de la Costa · Barranquilla, Colombia</div>
+</div>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('buzonForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
